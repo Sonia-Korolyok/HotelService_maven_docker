@@ -1,0 +1,19 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+
+WORKDIR /build
+
+COPY: . .
+
+RUN mvn -q -DskipTests install
+
+RUN mvn -q -pl hotel-client dependency:copy-dependencies -DincludeScope=runtime -outputDirectory=/build/hotel-client/target/dependency
+
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+
+COPY --from=build /build/hotel-client/target/hotel-client-1.0-SNAPSHOT.jar hotel-client.jar
+COPY --from=build /build/hotel-client/target/dependency dependency
+
+ENTRYPOINT ["java", "-cp", "hotel-client.jar:dependency/*", "hotel.HotelApplClient"]
+

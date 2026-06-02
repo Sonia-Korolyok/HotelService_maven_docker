@@ -1,0 +1,27 @@
+services:
+  hotel-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    image: hotel-server-lesson40:1.0
+    container_name: h-s-ls40
+    ports:
+      - "2050:2050"
+    volumes:
+      - ./roomtypes.data:/app/roomtypes.data
+
+
+
+  hotel-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    image: hotel-client-lesson40:1.0
+    container_name: h-c-ls40
+    stdin_open: true
+    tty: true
+    environment:
+      HOST: hotel-server
+      PORT: 2050
+    depends_on:
+      - hotel-server
