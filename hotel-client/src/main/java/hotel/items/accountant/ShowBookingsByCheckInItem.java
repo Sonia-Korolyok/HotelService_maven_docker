@@ -11,7 +11,7 @@ public class ShowBookingsByCheckInItem extends HotelItem{
 
 	public ShowBookingsByCheckInItem(HotelApplContext context) {
 		super(context);
-		// TODO Auto-generated constructor stub
+
 	}
 
 	@Override

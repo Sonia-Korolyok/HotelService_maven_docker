@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   hotel-server:
     build:
@@ -8,9 +10,7 @@ services:
     ports:
       - "2050:2050"
     volumes:
-      - ./roomtypes.data:/app/roomtypes.data
-
-
+      - ./roomtypes./app/roomtypes.data
 
   hotel-client:
     build:
