@@ -15,4 +15,4 @@ WORKDIR /app
 COPY --from=build /build/hotel-client/target/hotel-client-1.0-SNAPSHOT.jar hotel-client.jar
 COPY --from=build /build/hotel-client/target/dependency dependency
 
-ENTRYPOINT ["java", "-cp", "hotel-client.jar:dependency/*", "hotel.app.HotelApplClient"]
+ENTRYPOINT ["java", "-cp", "hotel-client.jar:dependency/*", "hotel.HotelApplClient"]

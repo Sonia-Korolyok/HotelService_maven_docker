@@ -10,7 +10,10 @@ services:
     ports:
       - "2050:2050"
     volumes:
-      - ./roomtypes./app/roomtypes.data
+      - ./roomtypes.data:/app/roomtypes.data
+      - ./rooms.data:/app/rooms.data
+      - ./guests.data:/app/guests.data
+      - ./bookings.data:/app/bookings.data
 
   hotel-client:
     build:
